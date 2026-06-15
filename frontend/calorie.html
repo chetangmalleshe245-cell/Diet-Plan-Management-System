@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Calorie Tracker</title>
+
+<style>
+
+body
+{
+    margin: 0;
+
+    font-family: Arial;
+
+    background: #f4f4f4;
+}
+
+.container
+{
+    width: 500px;
+
+    margin: 50px auto;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    box-shadow:
+    0px 0px 15px rgba(0,0,0,0.2);
+
+    text-align: center;
+}
+
+h1
+{
+    color: #2c3e50;
+}
+
+input
+{
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+}
+
+button
+{
+    width: 100%;
+
+    padding: 12px;
+
+    background: #e67e22;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+button:hover
+{
+    background: #ca6f1e;
+}
+
+.result
+{
+    margin-top: 20px;
+
+    padding: 20px;
+
+    background: #fdebd0;
+
+    border-radius: 5px;
+
+    font-size: 18px;
+
+    color: #7e5109;
+
+    white-space: pre-line;
+}
+
+.cards
+{
+    display: flex;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.card
+{
+    flex: 1;
+
+    background: #f8f9f9;
+
+    padding: 15px;
+
+    border-radius: 10px;
+
+    box-shadow:
+    0px 0px 5px rgba(0,0,0,0.1);
+}
+
+.card h3
+{
+    margin: 0;
+
+    color: #e67e22;
+}
+
+.card p
+{
+    margin-top: 10px;
+}
+
+.back
+{
+    display: inline-block;
+
+    margin-top: 20px;
+
+    text-decoration: none;
+
+    color: #e67e22;
+
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Calorie Tracker</h1>
+
+    <form id="calorieForm">
+
+        <input type="text"
+               id="food"
+               placeholder="Enter Food Item"
+               required>
+
+        <input type="number"
+               id="calories"
+               placeholder="Enter Calories"
+               required>
+
+        <button type="submit">
+            Save Calories
+        </button>
+
+    </form>
+
+    <div class="result"
+         id="result">
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Healthy Tip</h3>
+
+            <p>
+                Drink more water daily.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Fitness</h3>
+
+            <p>
+                Exercise 30 mins daily.
+            </p>
+
+        </div>
+
+    </div>
+
+    <a href="dashboard.html"
+       class="back">
+
+       ← Back To Dashboard
+
+    </a>
+
+</div>
+
+<script>
+
+document
+.getElementById("calorieForm")
+
+.addEventListener("submit",
+async function(e)
+{
+    e.preventDefault();
+
+    let food =
+    document.getElementById(
+        "food"
+    ).value;
+
+    let calories =
+    document.getElementById(
+        "calories"
+    ).value;
+
+    let currentUser =
+    localStorage.getItem(
+        "currentUser"
+    );
+
+    let response = await fetch(
+    "http://localhost:8050/calories",
+    {
+        method: "POST",
+
+        headers:
+        {
+            "Content-Type":
+            "application/x-www-form-urlencoded"
+        },
+
+        body:
+        `food=${food}&calories=${calories}&username=${currentUser}`
+    });
+
+    let result =
+        await response.text();
+
+    document.getElementById(
+        "result"
+    ).innerHTML =
+    result;
+});
+
+</script>
+
+</body>
+</html>

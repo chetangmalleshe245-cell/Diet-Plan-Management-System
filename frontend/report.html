@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Health Report</title>
+
+<style>
+
+body
+{
+    margin: 0;
+
+    font-family: Arial;
+
+    background: #f4f4f4;
+}
+
+.container
+{
+    width: 800px;
+
+    margin: 40px auto;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    box-shadow:
+    0px 0px 15px rgba(0,0,0,0.2);
+}
+
+h1
+{
+    text-align: center;
+
+    color: #2c3e50;
+}
+
+.user
+{
+    background: #3498db;
+
+    color: white;
+
+    padding: 15px;
+
+    border-radius: 5px;
+
+    margin-bottom: 20px;
+
+    font-size: 20px;
+}
+
+.report
+{
+    background: #ecf0f1;
+
+    padding: 20px;
+
+    border-radius: 5px;
+
+    white-space: pre-line;
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+button
+{
+    width: 100%;
+
+    padding: 12px;
+
+    background: #8e44ad;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    margin-top: 20px;
+}
+
+button:hover
+{
+    background: #6c3483;
+}
+
+.back
+{
+    display: inline-block;
+
+    margin-top: 20px;
+
+    text-decoration: none;
+
+    color: #8e44ad;
+
+    font-weight: bold;
+}
+
+.section
+{
+    margin-top: 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Complete Health Report</h1>
+
+    <div class="user"
+         id="user">
+
+    </div>
+
+    <div class="report"
+         id="report">
+
+        Click "Load Report"
+        to view health data.
+
+    </div>
+
+    <button onclick="loadReport()">
+        Load Report
+    </button>
+
+    <a href="dashboard.html"
+       class="back">
+
+       ← Back To Dashboard
+
+    </a>
+
+</div>
+
+<script>
+
+let currentUser =
+localStorage.getItem(
+    "currentUser"
+);
+
+document.getElementById(
+    "user"
+).innerHTML =
+"Logged In User : " + currentUser;
+
+async function loadReport()
+{
+    let response = await fetch(
+    "http://localhost:8050/report",
+    {
+        method: "POST",
+
+        headers:
+        {
+            "Content-Type":
+            "application/x-www-form-urlencoded"
+        },
+
+        body:
+        `username=${currentUser}`
+    });
+
+    let result =
+        await response.text();
+
+    document.getElementById(
+        "report"
+    ).innerHTML =
+    result;
+}
+
+</script>
+
+</body>
+</html>

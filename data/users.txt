@@ -1,0 +1,49 @@
+Rajesh Kumar|rajesh50|Rajesh@50|1960-05-12|Male|Vegetarian|Diabetes|ACTIVE
+Sunita Sharma|sunita51|Sunita#51|1962-08-22|Female|Vegetarian|None|BLOCKED
+Vijay Singh|vijay52|Vijay@52|1965-03-14|Male|Non-Vegetarian|BP|ACTIVE
+Meena Reddy|meena53|Meena#53|1963-11-09|Female|Vegetarian|None|ACTIVE
+Anil Verma|anil54|Anil@54|1961-07-19|Male|Vegetarian|Diabetes|ACTIVE
+Lakshmi Rao|lakshmi55|Lakshmi#55|1964-01-25|Female|Vegetarian|None|ACTIVE
+Suresh Patil|suresh56|Suresh@56|1959-09-30|Male|Non-Vegetarian|BP|ACTIVE
+Kavitha Nair|kavitha57|Kavitha#57|1966-12-11|Female|Vegetarian|None|ACTIVE
+Prakash Gowda|prakash58|Prakash@58|1960-04-17|Male|Vegetarian|Diabetes|ACTIVE
+Usha Devi|usha59|Usha#59|1962-06-28|Female|Vegetarian|None|ACTIVE
+Ramesh Joshi|ramesh60|Ramesh@60|1958-02-10|Male|Non-Vegetarian|BP|ACTIVE
+Geetha Shetty|geetha61|Geetha#61|1961-10-15|Female|Vegetarian|None|ACTIVE
+Mohan Das|mohan62|Mohan@62|1963-05-05|Male|Vegetarian|Diabetes|ACTIVE
+Radha Kulkarni|radha63|Radha#63|1964-08-18|Female|Vegetarian|None|ACTIVE
+Shankar Rao|shankar64|Shankar@64|1959-12-24|Male|Non-Vegetarian|BP|ACTIVE
+Arjun Patel|arjun21|Arjun@21|2000-02-15|Male|Non-Vegetarian|None|ACTIVE
+Priya Sharma|priya22|Priya#22|1999-06-20|Female|Vegetarian|None|ACTIVE
+Rohit Kumar|rohit23|Rohit@23|2002-09-10|Male|Non-Vegetarian|None|ACTIVE
+Harshitha K L|Harshii|Harshitha@14|2006-01-19|Female|Vegetarian|None|BLOCKED
+Sneha Reddy|sneha24|Sneha#24|2001-01-18|Female|Vegetarian|None|ACTIVE
+Kiran Rao|kiran25|Kiran@25|1998-12-05|Male|Vegetarian|None|ACTIVE
+Ananya Singh|ananya26|Ananya#26|2003-03-11|Female|Vegetarian|None|ACTIVE
+Harish Gowda|harish27|Harish@27|1997-07-07|Male|Non-Vegetarian|None|ACTIVE
+Pooja Nair|pooja28|Pooja#28|2000-08-25|Female|Vegetarian|None|ACTIVE
+Deepak Verma|deepak29|Deepak@29|1999-04-30|Male|Vegetarian|None|ACTIVE
+Neha Joshi|neha30|Neha#30|2001-10-12|Female|Vegetarian|None|ACTIVE
+Rahul Patil|rahul31|Rahul@31|1998-11-09|Male|Non-Vegetarian|None|ACTIVE
+Divya Rao|divya32|Divya#32|2002-05-16|Female|Vegetarian|None|ACTIVE
+Manoj Kumar|manoj33|Manoj@33|1997-09-22|Male|Vegetarian|None|ACTIVE
+Asha Devi|asha34|Asha#34|2003-06-01|Female|Vegetarian|None|ACTIVE
+Naveen Shetty|naveen35|Naveen@35|2000-12-19|Male|Non-Vegetarian|None|ACTIVE
+Aarav Kumar|aarav01|Aarav@01|2012-05-10|Male|Vegetarian|None|ACTIVE
+Diya Sharma|diya02|Diya#02|2011-08-21|Female|Vegetarian|None|ACTIVE
+Vivaan Singh|vivaan03|Vivaan@03|2013-03-15|Male|Non-Vegetarian|None|ACTIVE
+Anika Reddy|anika04|Anika#04|2010-11-09|Female|Vegetarian|None|ACTIVE
+Aditya Rao|aditya05|Aditya@05|2014-07-19|Male|Vegetarian|None|ACTIVE
+Ishita Nair|ishita06|Ishita#06|2012-01-25|Female|Vegetarian|None|ACTIVE
+Krishna Patil|krishna07|Krishna@07|2011-09-30|Male|Non-Vegetarian|None|ACTIVE
+Saanvi Verma|saanvi08|Saanvi#08|2013-12-11|Female|Vegetarian|None|ACTIVE
+Yash Gowda|yash09|Yash@09|2010-04-17|Male|Vegetarian|None|BLOCKED
+Riya Joshi|riya10|Riya#10|2014-06-28|Female|Vegetarian|None|ACTIVE
+Atharv Kulkarni|atharv11|Atharv@11|2012-02-10|Male|Non-Vegetarian|None|ACTIVE
+Myra Shetty|myra12|Myra#12|2011-10-15|Female|Vegetarian|None|ACTIVE
+Vedant Das|vedant13|Vedant@13|2013-05-05|Male|Vegetarian|None|BLOCKED
+Aadhya Rao|aadhya14|Aadhya#14|2010-08-18|Female|Vegetarian|None|ACTIVE
+Reyansh Kumar|reyansh15|Reyansh@15|2014-12-24|Male|Non-Vegetarian|None|ACTIVE
+Chinmay M S|chinmaymshivalli|Chinmay@123|2006-09-11|Male|Vegetarian|None|BLOCKED
+nirmal|nirmalkumarm|Nirmal@321|2020-05-20|Male|Vegetarian|None|BLOCKED
+    

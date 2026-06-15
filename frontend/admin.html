@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Admin Panel</title>
+
+<style>
+
+body
+{
+    margin: 0;
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+.container
+{
+    width: 1100px;
+    margin: 30px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow:
+    0px 0px 15px rgba(0,0,0,0.2);
+}
+
+h1
+{
+    text-align: center;
+    color: #2c3e50;
+}
+
+.stats
+{
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.statCard
+{
+    flex: 1;
+    background: #3498db;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.statCard h2
+{
+    margin: 0;
+    font-size: 30px;
+}
+
+.statCard p
+{
+    margin-top: 10px;
+}
+
+.cardBox
+{
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card
+{
+    flex: 1;
+    background: #2c3e50;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.section
+{
+    margin-top: 20px;
+}
+
+input
+{
+    width: 250px;
+    padding: 10px;
+    margin: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button
+{
+    padding: 12px 15px;
+    margin: 5px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover
+{
+    background: #1a252f;
+}
+
+.output
+{
+    margin-top: 20px;
+    background: #ecf0f1;
+    padding: 20px;
+    border-radius: 5px;
+    min-height: 300px;
+    white-space: pre-line;
+    font-size: 16px;
+}
+
+.back
+{
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Advanced Admin Dashboard</h1>
+
+<div class="stats">
+
+<div class="statCard">
+<h2 id="totalUsers">0</h2>
+<p>Total Users</p>
+</div>
+
+<div class="statCard">
+<h2 id="activeUsers">0</h2>
+<p>Active Users</p>
+</div>
+
+<div class="statCard">
+<h2 id="blockedUsers">0</h2>
+<p>Blocked Users</p>
+</div>
+
+<div class="statCard">
+<h2 id="todayLogins">0</h2>
+<p>Total Logins</p>
+</div>
+
+</div>
+
+<div class="cardBox">
+
+<div class="card">
+<h2>Users</h2>
+<p>Manage Registered Users</p>
+</div>
+
+<div class="card">
+<h2>History</h2>
+<p>Monitor Login Activities</p>
+</div>
+
+<div class="card">
+<h2>Security</h2>
+<p>Block & Unblock Users</p>
+</div>
+
+</div>
+
+<div class="section">
+
+<button onclick="loadUsers()">
+View Users
+</button>
+
+<button onclick="loadHistory()">
+View Login History
+</button>
+
+<button onclick="loadActivities()">
+View Activities
+</button>
+
+</div>
+</hr>
+
+<h3>Search User Activities</h3>
+
+<input
+type="text"
+id="username"
+placeholder="Enter Username">
+
+<button onclick="searchUser()">
+Search User
+</button>
+
+<hr>
+
+<h3>User Activity Timeline</h3>
+
+<input
+type="text"
+id="timelineUser"
+placeholder="Enter Username">
+
+<button onclick="loadTimeline()">
+View Timeline
+</button>
+
+<button onclick="mostActiveUser()">
+Most Active User
+</button>
+<hr>
+
+<h3>Search Date Activities</h3>
+
+<input
+type="text"
+id="date"
+placeholder="YYYY-MM-DD">
+
+<button onclick="searchDate()">
+Search Date
+</button>
+
+<hr>
+
+<h3>Block / Unblock User</h3>
+
+<input
+type="text"
+id="blockUser"
+placeholder="Enter Username">
+
+<button onclick="blockUser()">
+Block User
+</button>
+
+<button onclick="unblockUser()">
+Unblock User
+</button>
+
+<button onclick="healthAnalytics()">
+Health Analytics
+</button>
+
+<button onclick="sessionReport()">
+Session Report
+</button>
+
+<button onclick="ageAnalytics()">
+Age Analytics
+</button>
+
+<div
+class="output"
+id="output">
+
+
+
+Admin Data Appears Here...
+
+</div>
+
+<a href="dashboard.html"
+class="back">
+
+← Back To Dashboard
+
+</a>
+
+</div>
+
+<script>
+
+// ADMIN PROTECTION
+
+let username =
+prompt(
+    "Enter Admin Username"
+);
+
+let password =
+prompt(
+    "Enter Admin Password"
+);
+
+if(
+    username !== "ChetanGM"
+    ||
+    password !== "chetangmalleshe"
+)
+{
+    alert(
+    "Invalid Admin Credentials"
+    );
+
+    window.location.href =
+    "dashboard.html";
+}
+
+// Existing functions start here
+async function loadUsers()
+{
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/users"
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+}
+
+async function loadHistory()
+{
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/history"
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+}
+
+async function loadActivities()
+{
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/activities"
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+}
+
+async function searchUser()
+{
+    let username =
+    document.getElementById(
+        "username"
+    ).value;
+
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/userActivity?username="
+    + username
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+}
+
+    async function mostActiveUser()
+{
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/mostActiveUser"
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+}
+
+async function searchDate()
+{
+    let date =
+    document.getElementById(
+        "date"
+    ).value;
+
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/dateActivity?date="
+    + date
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+}
+
+async function blockUser()
+{
+    let username =
+    document.getElementById(
+        "blockUser"
+    ).value;
+
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/blockUser?username="
+    + username
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+
+    loadStats();
+}
+
+async function unblockUser()
+{
+    let username =
+    document.getElementById(
+        "blockUser"
+    ).value;
+
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/unblockUser?username="
+    + username
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+
+    loadStats();
+}
+
+async function loadStats()
+{
+    let response =
+    await fetch(
+        "http://localhost:8050/admin/stats"
+    );
+
+    let result =
+    await response.text();
+
+    let data =
+    result.split("|");
+
+    document.getElementById(
+        "totalUsers"
+    ).innerHTML =
+    data[0];
+
+    document.getElementById(
+        "activeUsers"
+    ).innerHTML =
+    data[1];
+
+    document.getElementById(
+        "blockedUsers"
+    ).innerHTML =
+    data[2];
+
+    document.getElementById(
+        "todayLogins"
+    ).innerHTML =
+    data[3];
+}
+
+
+async function loadTimeline()
+{
+    let username =
+    document.getElementById(
+        "timelineUser"
+    ).value;
+
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/timeline?username="
+    + username
+    );
+
+    let result =
+    await response.text();
+
+    document.getElementById(
+        "output"
+    ).innerHTML =
+    result;
+}
+
+async function healthAnalytics()
+{
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/healthAnalytics"
+    );
+
+    let result =
+    await response.text();
+
+    document.getElementById(
+        "output"
+    ).innerHTML =
+    result;
+}
+
+async function sessionReport()
+{
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/sessionReport"
+    );
+
+    let result =
+    await response.text();
+
+    document.getElementById(
+        "output"
+    ).innerHTML =
+    result;
+}
+
+async function ageAnalytics()
+{
+    let response =
+    await fetch(
+    "http://localhost:8050/admin/ageAnalytics"
+    );
+
+    let result =
+    await response.text();
+
+    output.innerHTML =
+    result;
+}
+
+</script>
+
+</body>
+
+</html>

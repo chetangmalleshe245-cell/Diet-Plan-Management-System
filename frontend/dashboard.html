@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Dashboard</title>
+
+<style>
+
+body
+{
+    margin: 0;
+    font-family: Arial;
+    background: #f4f4f4;
+}
+
+.navbar
+{
+    background: #2c3e50;
+    color: white;
+    padding: 18px;
+    font-size: 28px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.sidebar
+{
+    width: 240px;
+    height: 100vh;
+    background: #34495e;
+    position: fixed;
+    left: 0;
+    top: 64px;
+    padding-top: 20px;
+    overflow-y: auto;
+}
+
+.sidebar a
+{
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover
+{
+    background: #2c3e50;
+}
+
+.main
+{
+    margin-left: 260px;
+    padding: 30px;
+}
+
+.welcome
+{
+    background: #3498db;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.cards
+{
+    display: grid;
+    grid-template-columns:
+    repeat(auto-fit,
+    minmax(230px,1fr));
+
+    gap: 20px;
+}
+
+.card
+{
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow:
+    0px 0px 10px rgba(0,0,0,0.15);
+
+    transition: 0.3s;
+}
+
+.card:hover
+{
+    transform: scale(1.03);
+}
+
+.card h2
+{
+    margin-top: 0;
+    color: #2c3e50;
+}
+
+.card p
+{
+    color: #555;
+    line-height: 1.6;
+}
+
+.logout
+{
+    width: 90%;
+    margin: 20px auto;
+    display: block;
+    padding: 12px;
+    background: crimson;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.logout:hover
+{
+    background: darkred;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    Diet Plan Management System
+
+</div>
+
+<div class="sidebar">
+
+    <a href="dashboard.html">
+        Dashboard
+    </a>
+
+    <a href="profile.html">
+        User Profile
+    </a>
+
+    <a href="bmi.html">
+        BMI Calculator
+    </a>
+
+    <a href="diet.html">
+        Diet Recommendation
+    </a>
+
+    <a href="calorie.html">
+        Calorie Tracker
+    </a>
+
+    <a href="meal.html">
+        Meal Planner
+    </a>
+
+    <a href="healthscore.html">
+        Health Score
+    </a>
+
+    <a href="report.html">
+        Health Report
+    </a>
+
+    <a href="#"
+        onclick="openAdmin()">
+        Admin Panel
+    </a>
+
+    <button class="logout"
+            onclick="logout()">
+
+        Logout
+
+    </button>
+
+</div>
+
+<div class="main">
+
+    <div class="welcome"
+         id="welcome">
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2>User Profile</h2>
+
+            <p>
+                View personal details,
+                DOB, age category,
+                food preference and
+                medical conditions.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>BMI Tracking</h2>
+
+            <p>
+                Monitor BMI, body status,
+                and overall health score
+                regularly.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Diet Recommendation</h2>
+
+            <p>
+                Get personalized diet
+                suggestions based on
+                age, BMI, medical
+                condition and food type.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Calorie Tracker</h2>
+
+            <p>
+                Track food intake and
+                calories consumed
+                daily.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Meal Planner</h2>
+
+            <p>
+                Store breakfast, lunch,
+                dinner and snack plans
+                for daily tracking.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Health Reports</h2>
+
+            <p>
+                View complete fitness,
+                BMI, calorie and diet
+                analytics.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Admin Monitoring</h2>
+
+            <p>
+                View registered users,
+                login history,
+                activities and
+                manage accounts.
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Age Categorization</h2>
+
+            <p>
+                Automatic classification
+                into Child, Teen,
+                Adult and Senior
+                Citizen groups.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentUser =
+localStorage.getItem(
+    "currentUser"
+);
+
+document.getElementById(
+    "welcome"
+).innerHTML =
+"Welcome, " + currentUser;
+
+async function logout()
+{
+    let username =
+    localStorage.getItem(
+        "currentUser"
+    );
+
+    await fetch(
+    "http://localhost:8050/logout",
+    {
+        method:"POST",
+
+        headers:
+        {
+            "Content-Type":
+            "application/x-www-form-urlencoded"
+        },
+
+        body:
+        `username=${username}`
+    });
+
+    localStorage.removeItem(
+        "currentUser"
+    );
+
+    window.location.href =
+    "login.html";
+}
+
+function openAdmin()
+{
+    let username =
+    prompt(
+        "Enter Admin Username"
+    );
+
+    let password =
+    prompt(
+        "Enter Admin Password"
+    );
+
+    if(
+       username == "ChetanGM"
+       &&
+       password == "chetangmalleshe"
+      )
+    {
+        window.location.href =
+        "admin.html";
+    }
+    else
+    {
+        alert(
+        "Invalid Admin Credentials"
+        );
+    }
+}
+</script>
+
+</body>
+</html>

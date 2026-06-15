@@ -1,0 +1,1 @@
+console.log("Diet Plan Management System Loaded Successfully");

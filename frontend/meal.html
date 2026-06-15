@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Meal Planner</title>
+
+<style>
+
+body
+{
+    font-family: Arial;
+
+    background: #f4f4f4;
+}
+
+.container
+{
+    width: 500px;
+
+    margin: 50px auto;
+
+    background: white;
+
+    padding: 30px;
+
+    border-radius: 10px;
+
+    box-shadow:
+    0px 0px 10px rgba(0,0,0,0.2);
+
+    text-align: center;
+}
+
+select,
+input
+{
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 20px;
+
+    border-radius: 5px;
+
+    border: 1px solid #ccc;
+}
+
+button
+{
+    width: 100%;
+
+    padding: 12px;
+
+    background: #8e44ad;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    cursor: pointer;
+}
+
+.result
+{
+    margin-top: 20px;
+
+    background: #ecf0f1;
+
+    padding: 15px;
+
+    border-radius: 5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Meal Planner</h1>
+
+<form id="mealForm">
+
+<select id="mealType">
+
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Dinner</option>
+<option>Snacks</option>
+
+</select>
+
+<input type="text"
+       id="meal"
+       placeholder="Enter Meal"
+       required>
+
+<button type="submit">
+
+Save Meal
+
+</button>
+
+</form>
+
+<div class="result"
+     id="result">
+
+</div>
+
+</div>
+
+<script>
+
+document
+.getElementById("mealForm")
+
+.addEventListener("submit",
+async function(e)
+{
+    e.preventDefault();
+
+    let mealType =
+    document.getElementById(
+        "mealType"
+    ).value;
+
+    let meal =
+    document.getElementById(
+        "meal"
+    ).value;
+
+    let currentUser =
+    localStorage.getItem(
+        "currentUser"
+    );
+
+    let response = await fetch(
+    "http://localhost:8050/meals",
+    {
+        method: "POST",
+
+        headers:
+        {
+            "Content-Type":
+            "application/x-www-form-urlencoded"
+        },
+
+        body:
+        `mealType=${mealType}&meal=${meal}&username=${currentUser}`
+    });
+
+    let result =
+        await response.text();
+
+    document.getElementById(
+        "result"
+    ).innerHTML = result;
+});
+
+</script>
+
+</body>
+</html>

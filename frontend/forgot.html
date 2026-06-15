@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Forgot Password</title>
+
+<style>
+
+body
+{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(to right,#3498db,#2c3e50);
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container
+{
+    width:400px;
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    text-align:center;
+}
+
+input
+{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    box-sizing:border-box;
+}
+
+button
+{
+    width:100%;
+    padding:12px;
+    background:#3498db;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.message
+{
+    margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Forgot Password</h1>
+
+<form id="forgotForm">
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+required>
+
+<input
+type="date"
+id="dob"
+required>
+
+<input
+type="password"
+id="newPassword"
+placeholder="New Password"
+required>
+
+<button type="submit">
+
+Reset Password
+
+</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+<script>
+
+document
+.getElementById("forgotForm")
+.addEventListener(
+"submit",
+
+async function(e)
+{
+    e.preventDefault();
+
+    let username =
+    document.getElementById(
+        "username"
+    ).value.trim();
+
+    let dob =
+    document.getElementById(
+        "dob"
+    ).value;
+
+    let newPassword =
+    document.getElementById(
+        "newPassword"
+    ).value;
+
+    console.log(
+    "USERNAME =",
+    username
+    );
+
+    console.log(
+    "DOB =",
+    dob
+    );
+
+    console.log(
+    "NEW PASSWORD =",
+    newPassword
+    );
+
+    try
+    {
+        let response =
+        await fetch(
+        "http://localhost:8050/forgotPassword",
+        {
+            method:"POST",
+
+            headers:
+            {
+                "Content-Type":
+                "application/x-www-form-urlencoded"
+            },
+
+            body:
+            "username="
+            + encodeURIComponent(username)
+
+            + "&dob="
+            + encodeURIComponent(dob)
+
+            + "&newPassword="
+            + encodeURIComponent(newPassword)
+        });
+
+        let result =
+        await response.text();
+
+        console.log(
+        "SERVER RESPONSE =",
+        result
+        );
+
+        document
+        .getElementById(
+            "message"
+        )
+        .innerHTML =
+        result;
+
+        if(
+           result.includes(
+           "Password Reset Successfully"
+           )
+          )
+        {
+            document
+            .getElementById(
+                "message"
+            )
+            .style.color =
+            "green";
+        }
+        else
+        {
+            document
+            .getElementById(
+                "message"
+            )
+            .style.color =
+            "red";
+        }
+    }
+    catch(error)
+    {
+        console.log(error);
+
+        document
+        .getElementById(
+            "message"
+        )
+        .innerHTML =
+        "Server Not Running";
+    }
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Register</title>
+
+<style>
+
+body
+{
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(
+        to right,
+        #16a085,
+        #2c3e50
+    );
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container
+{
+    width: 500px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 10px;
+
+    box-shadow:
+    0px 0px 20px rgba(0,0,0,0.3);
+
+    text-align: center;
+}
+
+.logo
+{
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+h1
+{
+    color: #2c3e50;
+    margin-bottom: 25px;
+}
+
+input,
+select
+{
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+label
+{
+    display: block;
+
+    text-align: left;
+
+    margin-bottom: 5px;
+
+    font-weight: bold;
+
+    color: #2c3e50;
+}
+
+button
+{
+    width: 100%;
+
+    padding: 12px;
+
+    background: #16a085;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+button:hover
+{
+    background: #13856e;
+}
+
+.message
+{
+    margin-top: 20px;
+
+    padding: 12px;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+}
+
+.login
+{
+    margin-top: 20px;
+}
+
+.login a
+{
+    text-decoration: none;
+
+    color: #16a085;
+
+    font-weight: bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+🥗
+</div>
+
+<h1>Create Account</h1>
+
+<form id="registerForm">
+
+<input
+type="text"
+id="fullname"
+placeholder="Full Name"
+required>
+
+<input
+type="text"
+id="username"
+placeholder="Create Username"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Create Password"
+required>
+
+<label>
+Date Of Birth
+</label>
+
+<input
+type="date"
+id="dob"
+required>
+
+<label>
+Gender
+</label>
+
+<select id="gender">
+
+<option>
+Male
+</option>
+
+<option>
+Female
+</option>
+
+<option>
+Other
+</option>
+
+</select>
+
+<label>
+Food Preference
+</label>
+
+<select id="foodPreference">
+
+<option>
+Vegetarian
+</option>
+
+<option>
+Non-Vegetarian
+</option>
+
+<option>
+Vegan
+</option>
+
+</select>
+
+<label>
+Medical Condition
+</label>
+
+<select id="medicalCondition">
+
+<option>
+None
+</option>
+
+<option>
+Diabetes
+</option>
+
+<option>
+Blood Pressure
+</option>
+
+<option>
+Heart Disease
+</option>
+
+<option>
+Thyroid
+</option>
+
+<option>
+Asthma
+</option>
+
+</select>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+<div class="message"
+     id="message">
+
+</div>
+
+<div class="login">
+
+Already have an account?
+
+<br><br>
+
+<a href="login.html">
+Login Here
+</a>
+
+</div>
+
+</div>
+
+<script>
+
+document
+.getElementById(
+"registerForm"
+)
+
+.addEventListener(
+"submit",
+
+async function(e)
+{
+    e.preventDefault();
+
+    let fullname =
+    document.getElementById(
+        "fullname"
+    ).value;
+
+    let username =
+    document.getElementById(
+        "username"
+    ).value;
+
+    let password =
+    document.getElementById(
+        "password"
+    ).value;
+
+    let dob =
+    document.getElementById(
+        "dob"
+    ).value;
+
+    let gender =
+    document.getElementById(
+        "gender"
+    ).value;
+
+    let foodPreference =
+    document.getElementById(
+        "foodPreference"
+    ).value;
+
+    let medicalCondition =
+    document.getElementById(
+        "medicalCondition"
+    ).value;
+
+    try
+    {
+        let response =
+await fetch(
+    "http://localhost:8050/register",
+{
+    method: "POST",
+
+    headers:
+    {
+        "Content-Type":
+        "application/x-www-form-urlencoded"
+    },
+
+    body:
+    "fullname=" + encodeURIComponent(fullname) +
+    "&username=" + encodeURIComponent(username) +
+    "&password=" + encodeURIComponent(password) +
+    "&dob=" + encodeURIComponent(dob) +
+    "&gender=" + encodeURIComponent(gender) +
+    "&foodPreference=" + encodeURIComponent(foodPreference) +
+    "&medicalCondition=" + encodeURIComponent(medicalCondition)
+});
+
+let result =
+await response.text();
+
+        let messageBox =
+        document.getElementById(
+            "message"
+        );
+
+        messageBox.innerHTML =
+        result;
+
+        if(
+            result.includes(
+            "Successfully"
+            )
+        )
+        {
+            messageBox.style.background =
+            "#d4efdf";
+
+            messageBox.style.color =
+            "green";
+
+            setTimeout(
+            () =>
+            {
+                window.location.href =
+                "login.html";
+            },
+            1500
+            );
+        }
+        else
+        {
+            messageBox.style.background =
+            "#fadbd8";
+
+            messageBox.style.color =
+            "red";
+        }
+    }
+    catch(error)
+    {
+        alert(
+        "Backend Server Not Running"
+        );
+    }
+});
+
+</script>
+
+<script>
+
+let today =
+new Date();
+
+let minDate =
+new Date();
+
+minDate.setFullYear(
+    today.getFullYear() - 120
+);
+
+let maxDate =
+new Date();
+
+maxDate.setFullYear(
+    today.getFullYear() - 5
+);
+
+document.getElementById(
+    "dob"
+).min =
+minDate.toISOString()
+.slice(0,10);
+
+document.getElementById(
+    "dob"
+).max =
+maxDate.toISOString()
+.slice(0,10);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Login</title>
+
+<style>
+
+body
+{
+    margin: 0;
+
+    font-family: Arial;
+
+    background:
+    linear-gradient(
+        to right,
+        #3498db,
+        #2c3e50
+    );
+
+    height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+}
+
+.container
+{
+    width: 400px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 10px;
+
+    box-shadow:
+    0px 0px 20px rgba(0,0,0,0.3);
+
+    text-align: center;
+}
+
+h1
+{
+    color: #2c3e50;
+}
+
+input
+{
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 20px;
+
+    border: 1px solid #ccc;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    box-sizing: border-box;
+}
+
+button
+{
+    width: 100%;
+
+    padding: 12px;
+
+    background: #3498db;
+
+    color: white;
+
+    border: none;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+button:hover
+{
+    background: #2980b9;
+}
+
+.message
+{
+    margin-top: 20px;
+
+    padding: 12px;
+
+    border-radius: 5px;
+
+    font-size: 16px;
+}
+
+.links
+{
+    margin-top: 20px;
+}
+
+.links a
+{
+    display: block;
+
+    margin-top: 10px;
+
+    text-decoration: none;
+
+    color: #3498db;
+
+    font-weight: bold;
+}
+
+.links a:hover
+{
+    text-decoration: underline;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>User Login</h1>
+
+<form id="loginForm">
+
+<input
+type="text"
+id="username"
+placeholder="Enter Username"
+required>
+
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+required>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<div
+class="message"
+id="message">
+
+</div>
+
+<div class="links">
+
+<a href="register.html">
+Create Account
+</a>
+
+<a href="forgot.html">
+Forgot Password?
+</a>
+
+</div>
+
+</div>
+<script>
+
+document
+.getElementById("loginForm")
+.addEventListener(
+"submit",
+
+async function(e)
+{
+    e.preventDefault();
+
+    let username =
+    document.getElementById(
+        "username"
+    ).value.trim();
+
+    let password =
+    document.getElementById(
+        "password"
+    ).value.trim();
+
+    try
+    {
+        let response =
+        await fetch(
+        "http://localhost:8050/login",
+        {
+            method: "POST",
+
+            headers:
+            {
+                "Content-Type":
+                "application/x-www-form-urlencoded"
+            },
+
+            body:
+            "username=" +
+            encodeURIComponent(username)
+            +
+            "&password=" +
+            encodeURIComponent(password)
+        });
+
+        let result =
+        await response.text();
+
+        console.log(
+            "SERVER RESPONSE = [" +
+            result +
+            "]"
+        );
+
+        alert(
+            "Server Response:\n" +
+            result
+        );
+
+        let box =
+        document.getElementById(
+            "message"
+        );
+
+        box.innerHTML =
+        result;
+
+        if(
+            result.trim() ===
+            "Login Successful"
+        )
+        {
+            localStorage.setItem(
+                "currentUser",
+                username
+            );
+
+            box.style.background =
+            "#d4efdf";
+
+            box.style.color =
+            "green";
+
+            box.innerHTML =
+            "Login Successful";
+
+            setTimeout(
+            function()
+            {
+                window.location.href =
+                "dashboard.html";
+            },
+            1000
+            );
+        }
+        else
+        {
+            box.style.background =
+            "#fadbd8";
+
+            box.style.color =
+            "red";
+        }
+    }
+    catch(error)
+    {
+        console.log(error);
+
+        alert(
+        "Backend server not running!"
+        );
+    }
+});
+
+</script>   
+
+</body>
+</html>
